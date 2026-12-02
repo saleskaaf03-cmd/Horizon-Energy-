@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العرض الاستراتيجي التنفيذي | شركة وهج الأفق للطاقة × KAAF Group</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cairo & IBM Plex Sans Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kaaf: {
+                            blue: '#0A4C86',
+                            blueLight: '#1C75C8',
+                            blueDeep: '#05233E',
+                            green: '#00875A',
+                            greenLight: '#00B377',
+                            greenDeep: '#023824',
+                            gold: '#D4AF37',
+                            goldLight: '#F5DE88',
+                            amber: '#F59E0B',
+                            cyan: '#06B6D4',
+                            cyanLight: '#67E8F9',
+                            purple: '#7C3AED',
+                            purpleLight: '#A78BFA',
+                            dark: '#030812',
+                            darkSlate: '#081220',
+                            cardBg: '#0B1A2E',
+                            border: '#1B314B'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        ibm: ['IBM Plex Sans Arabic', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'glow-blue': '0 0 40px -10px rgba(10, 76, 134, 0.7)',
+                        'glow-green': '0 0 40px -10px rgba(0, 135, 90, 0.75)',
+                        'glow-gold': '0 0 40px -10px rgba(212, 175, 55, 0.65)',
+                        'web-card': '0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+            background-color: #030812;
+            color: #E2E8F0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #030812; }
+        ::-webkit-scrollbar-thumb { background: #1B314B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+        #interactive-bg-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .kaaf-colorful-ribbon {
+            background: linear-gradient(90deg, #00875A 0%, #00B377 25%, #D4AF37 50%, #F59E0B 75%, #0A4C86 100%);
+            height: 4px;
+        }
+
+        h1, h2, h3, h4 {
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+        }
+
+        .web-card-green {
+            background: linear-gradient(135deg, rgba(6, 42, 30, 0.88) 0%, rgba(3, 18, 13, 0.96) 100%);
+            border: 1px solid rgba(0, 179, 119, 0.38);
+            backdrop-filter: blur(14px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-green:hover {
+            border-color: rgba(0, 179, 119, 0.85);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(0, 135, 90, 0.5);
+        }
+
+        .web-card-gold {
+            background: linear-gradient(135deg, rgba(34, 26, 9, 0.88) 0%, rgba(15, 11, 4, 0.96) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            backdrop-filter: blur(16px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-gold:hover {
+            border-color: rgba(212, 175, 55, 0.9);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(212, 175, 55, 0.45);
+        }
+
+        .web-card-blue {
+            background: linear-gradient(135deg, rgba(10, 30, 56, 0.84) 0%, rgba(5, 16, 32, 0.95) 100%);
+            border: 1px solid rgba(28, 117, 200, 0.35);
+            backdrop-filter: blur(14px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-blue:hover {
+            border-color: rgba(28, 117, 200, 0.85);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(10, 76, 134, 0.5);
+        }
+
+        .web-card-cyan {
+            background: linear-gradient(135deg, rgba(8, 36, 48, 0.84) 0%, rgba(4, 18, 26, 0.95) 100%);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            backdrop-filter: blur(14px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-cyan:hover {
+            border-color: rgba(6, 182, 212, 0.85);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(6, 182, 212, 0.5);
+        }
+
+        .web-card-light {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.97) 0%, rgba(241, 245, 249, 0.95) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #0F172A;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-light h2, .web-card-light h3, .web-card-light h4 {
+            text-shadow: none;
+        }
+
+        @keyframes float-alive-left {
+            0%, 100% { transform: translateY(0px) rotate(0deg); box-shadow: 0 10px 25px -5px rgba(0, 135, 90, 0.6), 0 0 20px rgba(212, 175, 55, 0.4); }
+            50% { transform: translateY(-9px) rotate(1deg); box-shadow: 0 20px 35px -5px rgba(0, 135, 90, 0.85), 0 0 32px rgba(212, 175, 55, 0.65); }
+        }
+        @keyframes float-alive-right {
+            0%, 100% { transform: translateY(0px) scale(1); box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.5), 0 0 20px rgba(37, 211, 102, 0.4); }
+            50% { transform: translateY(-9px) scale(1.04); box-shadow: 0 20px 35px -5px rgba(37, 211, 102, 0.8), 0 0 32px rgba(37, 211, 102, 0.65); }
+        }
+        .animate-floating-kaaf { animation: float-alive-left 4s ease-in-out infinite; }
+        .animate-floating-whatsapp { animation: float-alive-right 4s ease-in-out infinite 0.7s; }
+
+        .nav-link { position: relative; transition: color 0.2s; }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -6px; right: 0;
+            width: 0; height: 2px; background: #D4AF37; transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+    </style>
+</head>
+<body class="antialiased selection:bg-kaaf-green selection:text-white">
+
+    <!-- INTERACTIVE CANVAS -->
+    <canvas id="interactive-bg-canvas"></canvas>
+
+    <!-- Top Accent Ribbon -->
+    <div class="kaaf-colorful-ribbon fixed top-0 left-0 right-0 z-50"></div>
+
+    <!-- TOP NAVIGATION BAR -->
+    <header id="top-nav" class="sticky top-1 z-50 bg-kaaf-dark/88 backdrop-blur-xl border-b border-kaaf-border/70 px-4 lg:px-10 py-3.5 transition-all">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#slide-1" class="flex items-center gap-3.5 group">
+                <div class="w-11 h-11 rounded-2xl overflow-hidden border border-kaaf-gold/60 p-0.5 bg-black shrink-0 shadow-glow-gold transition-transform group-hover:scale-105">
+                    <img src="https://i.ibb.co/qKTyhpv/Whats-App-Image-2026-08-26-at-11-29-58.jpg" alt="KAAF Group Logo" class="w-full h-full object-cover rounded-xl">
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-base font-black text-white tracking-wide font-ibm">KAAF <span class="text-kaaf-gold">GROUP</span></span>
+                        <span class="px-2 py-0.5 rounded-full bg-kaaf-green/35 text-kaaf-goldLight text-[10px] font-extrabold border border-kaaf-gold/40">B2B Growth Engine</span>
+                    </div>
+                    <p class="text-[11px] text-gray-400 font-medium">Enterprise Acquisition • Solar &amp; Engineering • KSA</p>
+                </div>
+            </a>
+
+            <nav class="hidden xl:flex items-center gap-3.5 text-xs font-bold text-gray-300">
+                <a href="#slide-2" class="nav-link hover:text-white">التحدي التجاري</a>
+                <a href="#slide-3" class="nav-link hover:text-white">استهداف أصحاب القرار</a>
+                <a href="#slide-4" class="nav-link hover:text-white">Pixel Intelligence</a>
+                <a href="#slide-5" class="nav-link hover:text-white">مسارات الخدمات</a>
+                <a href="#slide-7" class="nav-link hover:text-white">فريق المبيعات B2B</a>
+                <a href="#slide-9" class="nav-link hover:text-white">التكامل ورحلة العميل</a>
+                <a href="#slide-11" class="nav-link hover:text-white">السيناريوهات</a>
+                <a href="#slide-14" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-kaaf-green to-kaaf-greenLight text-white font-black hover:brightness-110 shadow-sm transition flex items-center gap-1.5 border border-kaaf-gold/40">
+                    <i class="fa-solid fa-chart-line text-xs text-kaaf-goldLight"></i>
+                    <span>KPIs وخارطة الطريق</span>
+                </a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:flex flex-col text-left font-ibm border-l border-kaaf-border/80 pl-3">
+                    <span class="text-[10px] text-kaaf-gold font-bold uppercase">EXECUTIVE BUSINESS PROPOSAL</span>
+                    <span class="text-xs font-black text-white">وهج الأفق للطاقة • Horizon Glow</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- FLOATING KAAF LOGO BUTTON (BOTTOM LEFT) -->
+    <aside id="floating-kaaf-btn" class="fixed bottom-6 left-6 z-50">
+        <a href="https://kaafmarketing.sa/" target="_blank" rel="noopener" title="KAAF Group | الموقع الرسمي" class="block w-14 h-14 rounded-full overflow-hidden border-2 border-kaaf-gold/85 p-0.5 bg-black/90 animate-floating-kaaf transition-transform hover:scale-115 active:scale-95 group backdrop-blur-md">
+            <img src="https://i.ibb.co/qKTyhpv/Whats-App-Image-2026-08-26-at-11-29-58.jpg" alt="KAAF Group Logo" class="w-full h-full object-cover rounded-full">
+        </a>
+    </aside>
+
+    <!-- FLOATING WHATSAPP BUTTON (BOTTOM RIGHT) -->
+    <aside id="floating-wa-btn" class="fixed bottom-6 right-6 z-50">
+        <a href="https://wa.me/966579534107?text=السلام%20عليكم،%20نود%20مناقشة%20العرض%20الاستراتيجي%20التنفيذي%20لشركة%20وهج%20الأفق%20للطاقة%20مع%20KAAF%20Group" target="_blank" rel="noopener" title="تواصل مباشر عبر واتساب (+966 57 953 4107)" class="w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center border-2 border-emerald-200/80 animate-floating-whatsapp transition-transform hover:scale-115 active:scale-95 group shadow-lg">
+            <i class="fa-brands fa-whatsapp text-3xl"></i>
+        </a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-20">
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 01 — EXECUTIVE COVER                                                -->
+        <!-- ========================================================================= -->
+        <section id="slide-1" class="relative rounded-[32px] overflow-hidden p-8 sm:p-14 lg:p-16 web-card-green text-white backdrop-blur-lg shadow-glow-green">
+            <div class="kaaf-colorful-ribbon absolute top-0 left-0 right-0"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/55 border border-kaaf-gold/50 text-kaaf-goldLight text-xs font-bold font-ibm tracking-wide">
+                        <i class="fa-solid fa-solar-panel text-kaaf-gold"></i>
+                        <span>عرض استراتيجي وتنفيذي لتطوير الأعمال B2B • KAAF Group</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
+                            من الوصول إلى أصحاب القرار...
+                            <span class="block text-2xl sm:text-3xl text-transparent bg-clip-text bg-gradient-to-l from-kaaf-goldLight via-white to-kaaf-greenLight font-cairo mt-3">
+                                إلى صناعة الفرص... وصولاً إلى نمو الأعمال
+                            </span>
+                        </h1>
+                        <p class="text-base sm:text-xl font-bold text-emerald-100/95 font-cairo pt-1">
+                            مقدم من <span class="text-kaaf-goldLight">KAAF Group</span> إلى الإدارة التنفيذية لشركة <span class="text-white underline decoration-kaaf-gold/70">وهج الأفق للطاقة – Horizon Glow Solar Energy</span>
+                        </p>
+                    </div>
+
+                    <p class="text-sm sm:text-base text-gray-200 leading-relaxed max-w-2xl">
+                        منظومة استحواذ تجاري متكاملة مصممة خصيصاً لقطاع الطاقة والمشاريع الهندسية والتوريد في السوق السعودي، تجمع بين <strong class="text-kaaf-goldLight">الاستهداف الإعلاني الذكي المدعوم بالبيانات</strong> و<strong class="text-kaaf-greenLight">فريق مبيعات خارجي متخصص B2B</strong> لفتح قنوات مباشرة مع أصحاب القرار وتحويل الاهتمام إلى اجتماعات ومشاريع وعقود فعلية.
+                    </p>
+
+                    <div class="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-kaaf-gold/35 text-center">
+                            <i class="fa-solid fa-crosshairs text-kaaf-gold mb-1 block text-lg"></i>
+                            <span class="text-xs font-black text-white block">استهداف B2B دقيق</span>
+                            <span class="text-[10px] text-gray-400">حسب الوظيفة والقطاع</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-kaaf-greenLight/35 text-center">
+                            <i class="fa-solid fa-code-branch text-kaaf-greenLight mb-1 block text-lg"></i>
+                            <span class="text-xs font-black text-white block">Pixel Intelligence</span>
+                            <span class="text-[10px] text-gray-400">تحسين الإشارات والتحويل</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-kaaf-gold/35 text-center">
+                            <i class="fa-solid fa-user-tie text-kaaf-goldLight mb-1 block text-lg"></i>
+                            <span class="text-xs font-black text-white block">فريق مبيعات 3–5</span>
+                            <span class="text-[10px] text-gray-400">وصول مباشر لصناع القرار</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-kaaf-greenLight/35 text-center">
+                            <i class="fa-solid fa-handshake text-kaaf-greenLight mb-1 block text-lg"></i>
+                            <span class="text-xs font-black text-white block">مسار CRM متكامل</span>
+                            <span class="text-[10px] text-gray-400">من الفرصة حتى التعاقد</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Industrial & Solar Visual -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden border-2 border-kaaf-gold/50 shadow-2xl bg-kaaf-cardBg">
+                        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/800x600/023824/D4AF37?text=Horizon+Glow+Solar+Energy+x+KAAF+Group'" alt="مشاريع الطاقة الشمسية والمنشآت الصناعية في السعودية" class="w-full h-72 sm:h-80 object-cover">
+                        <div class="p-5 bg-gradient-to-t from-black via-kaaf-darkSlate/95 to-transparent space-y-2">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-kaaf-goldLight font-black">وهج الأفق للطاقة × KAAF Group</span>
+                                <span class="text-kaaf-greenLight font-mono font-bold">KSA B2B SECTOR</span>
+                            </div>
+                            <p class="text-xs text-gray-200 leading-relaxed">
+                                حلول الطاقة الشمسية • المشاريع الهندسية والكهربائية • توريد المعدات وأنظمة التخزين • شواحن المركبات الكهربائية • المقاولات والخدمات اللوجستية.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 02 — UNDERSTANDING HORIZON GLOW & THE COMMERCIAL CHALLENGE          -->
+        <!-- ========================================================================= -->
+        <section id="slide-2" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-gold/30 text-kaaf-gold font-black text-xs border border-kaaf-gold/50">02</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">فهم نشاط وهج الأفق والتحدي التجاري في قطاع B2B</h2>
+                </div>
+                <span class="text-xs text-kaaf-gold font-bold hidden sm:inline">Business Context &amp; B2B Reality</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Horizon Glow Capabilities -->
+                <div class="lg:col-span-6 web-card-green p-6 sm:p-8 rounded-3xl space-y-4">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <h3 class="text-lg font-black text-white">محفظة حلول وهج الأفق للطاقة</h3>
+                        <span class="px-3 py-1 rounded-full bg-kaaf-gold/25 text-kaaf-goldLight text-[11px] font-bold border border-kaaf-gold/40">7 مسارات أعمال</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-gray-200">
+                        <div class="p-3 rounded-xl bg-black/55 border border-white/10 flex items-center gap-2">
+                            <i class="fa-solid fa-solar-panel text-kaaf-gold"></i>
+                            <span>حلول الطاقة الشمسية (تصميم، تركيب، تشغيل)</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-black/55 border border-white/10 flex items-center gap-2">
+                            <i class="fa-solid fa-bolt text-kaaf-greenLight"></i>
+                            <span>الأعمال الكهربائية والمشاريع الهندسية</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-black/55 border border-white/10 flex items-center gap-2">
+                            <i class="fa-solid fa-battery-full text-kaaf-cyanLight"></i>
+                            <span>توريد الألواح والبطاريات والمحولات والتخزين</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-black/55 border border-white/10 flex items-center gap-2">
+                            <i class="fa-solid fa-tractor text-kaaf-goldLight"></i>
+                            <span>حلول الطاقة للمزارع والمنشآت الصناعية والتجارية</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-black/55 border border-white/10 flex items-center gap-2">
+                            <i class="fa-solid fa-charging-station text-kaaf-greenLight"></i>
+                            <span>شواحن المركبات الكهربائية (EV Chargers)</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-black/55 border border-white/10 flex items-center gap-2">
+                            <i class="fa-solid fa-helmet-safety text-kaaf-gold"></i>
+                            <span>البناء والتشييد والأعمال الإنشائية</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-black/55 border border-white/10 sm:col-span-2 flex items-center gap-2">
+                            <i class="fa-solid fa-truck-moving text-kaaf-cyanLight"></i>
+                            <span>الخدمات اللوجستية وتأجير المعدات للمشاريع</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-kaaf-gold/15 border border-kaaf-gold/45 text-xs text-kaaf-goldLight flex items-center gap-3">
+                        <i class="fa-solid fa-building-columns text-xl text-kaaf-gold"></i>
+                        <div>
+                            <strong class="block text-white">ميزة تمويلية تنافسية معلنة:</strong>
+                            <span>شراكة تمويلية مع <strong>شركة التيسير للتمويل</strong> تسهل على المنشآت التجارية والصناعية والزراعية تمويل مشاريع الطاقة والمعدات دون ضغط رأسمالي فوري.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: The Real B2B Commercial Challenge -->
+                <div class="lg:col-span-6 web-card-gold p-6 sm:p-8 rounded-3xl space-y-4">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <h3 class="text-lg font-black text-white">التحدي التجاري الحقيقي الذي نعالجـه</h3>
+                        <span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-[11px] font-bold border border-rose-500/40">تجاوز التسويق التقليدي</span>
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        في المشاريع الهندسية وحلول الطاقة B2B، دورة البيع طويلة وقرار التعاقد لا يُتخذ بضغطة زر؛ نجاح الشركة لا يُقاس بزيادة الزيارات أو المتابعين أو الاستفسارات العشوائية، بل بمعالجة 6 تحديات جوهرية:
+                    </p>
+                    <ul class="space-y-2.5 text-xs text-gray-200">
+                        <li class="p-2.5 rounded-xl bg-black/55 border border-white/10 flex items-start gap-2.5">
+                            <i class="fa-solid fa-industry text-kaaf-gold mt-0.5"></i>
+                            <span>الوصول الدقيق إلى المنشآت التي لديها احتياج فعلي لحلول الطاقة والمشاريع الهندسية.</span>
+                        </li>
+                        <li class="p-2.5 rounded-xl bg-black/55 border border-white/10 flex items-start gap-2.5">
+                            <i class="fa-solid fa-user-shield text-kaaf-greenLight mt-0.5"></i>
+                            <span>الوصول المباشر إلى الأشخاص الذين يملكون سلطة اتخاذ القرار أو التأثير في التعاقد.</span>
+                        </li>
+                        <li class="p-2.5 rounded-xl bg-black/55 border border-white/10 flex items-start gap-2.5">
+                            <i class="fa-solid fa-filter-circle-dollar text-kaaf-cyanLight mt-0.5"></i>
+                            <span>تقليل الهدر الإعلاني على الجمهور غير المناسب ورفع جودة العملاء المحتملين (Lead Quality).</span>
+                        </li>
+                        <li class="p-2.5 rounded-xl bg-black/55 border border-white/10 flex items-start gap-2.5">
+                            <i class="fa-solid fa-handshake-angle text-kaaf-goldLight mt-0.5"></i>
+                            <span>بناء تدفق مستمر من الفرص التجارية وتحويل الاهتمام إلى اجتماعات وعقود فعلية.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 03 — PILLAR 1: TARGETING B2B DECISION-MAKERS                        -->
+        <!-- ========================================================================= -->
+        <section id="slide-3" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-green/35 text-kaaf-greenLight font-black text-xs border border-kaaf-green/50">03</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">الخدمة الأولى: منظومة الحملات الذكية واستهداف أصحاب القرار</h2>
+                </div>
+                <span class="text-xs text-kaaf-greenLight font-bold hidden sm:inline">Decision-Maker Persona Matrix</span>
+            </div>
+
+            <div class="web-card-green p-6 sm:p-8 rounded-3xl space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+                    <p class="text-xs sm:text-sm text-gray-200 max-w-3xl">
+                        نبني الاستهداف بناءً على <strong>المناصب الوظيفية والقطاعات الفعلية</strong> لا الاهتمامات العامة فقط؛ حيث نغطي: <span class="text-kaaf-goldLight font-bold">CEOs / Managing Directors • General Managers • Procurement &amp; Purchasing Managers • Facility &amp; Operations Managers • Project &amp; Engineering Managers • Farm Owners • Industrial Decision Makers • Real Estate Developers &amp; Contractors</span>.
+                    </p>
+                </div>
+
+                <!-- Decision Maker Mapping Table -->
+                <div class="overflow-x-auto rounded-2xl border border-white/15">
+                    <table class="w-full text-right text-xs">
+                        <thead class="bg-black/80 text-kaaf-goldLight font-black border-b border-kaaf-gold/30">
+                            <tr>
+                                <th class="p-3.5">الفئة المستهدفة</th>
+                                <th class="p-3.5">الاحتياج المحتمل</th>
+                                <th class="p-3.5">الخدمة المناسبة</th>
+                                <th class="p-3.5">آلية الوصول الإعلاني والرسالة المقترحة</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/10 text-gray-200">
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="p-3.5 font-black text-white">مدراء المصانع والعمليات</td>
+                                <td class="p-3.5">تخفيض تكاليف الطاقة وضمان استمرارية التشغيل</td>
+                                <td class="p-3.5 text-kaaf-greenLight font-bold">الأنظمة الشمسية وحلول التخزين</td>
+                                <td class="p-3.5">استهداف المدن الصناعية عبر LinkedIn وGoogle Search برسالة تركز على كفاءة التشغيل وتسهيلات التيسير للتمويل.</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="p-3.5 font-black text-white">ملاك المزارع والشركات الزراعية</td>
+                                <td class="p-3.5">تقليل الاعتماد على الديزل وتكاليف تشغيل المضخات</td>
+                                <td class="p-3.5 text-kaaf-greenLight font-bold">أنظمة الطاقة الشمسية وضخ المياه</td>
+                                <td class="p-3.5">استهداف المناطق الزراعية عبر Meta وGoogle Search برسالة عملية حول استقرار الري وتقليل المصاريف التشغيلية.</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="p-3.5 font-black text-white">مدراء المشتريات (Procurement)</td>
+                                <td class="p-3.5">توفير موردين ومقاولين معتمدين بعروض واضحة</td>
+                                <td class="p-3.5 text-kaaf-goldLight font-bold">توريد المعدات والحلول الهندسية</td>
+                                <td class="p-3.5">استهداف مسميات المشتريات وسلاسل الإمداد على LinkedIn وSearch برسالة تبرز جاهزية التوريد والمواصفات الفنية.</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="p-3.5 font-black text-white">مدراء المشاريع والمقاولون</td>
+                                <td class="p-3.5">تنفيذ المشاريع وتجهيز المواقع والالتزام بالجدول</td>
+                                <td class="p-3.5 text-kaaf-cyanLight font-bold">المقاولات والطاقة وتأجير المعدات</td>
+                                <td class="p-3.5">حملات Search وLinkedIn موجهة لشركات المقاولات تركز على سرعة التوريد وتأجير المعدات والخدمات اللوجستية.</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="p-3.5 font-black text-white">مدراء المرافق (Facility Managers)</td>
+                                <td class="p-3.5">رفع كفاءة التشغيل واستدامة المباني التجارية</td>
+                                <td class="p-3.5 text-kaaf-greenLight font-bold">حلول الطاقة والصيانة والتخزين</td>
+                                <td class="p-3.5">استهداف إدارة المرافق والمنشآت الكبرى برسالة تركز على موثوقية الأنظمة وحلول الصيانة والتشغيل.</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="p-3.5 font-black text-white">المطورون العقاريون</td>
+                                <td class="p-3.5">تجهيز البنية التحتية ومواكبة متطلبات الاستدامة</td>
+                                <td class="p-3.5 text-kaaf-goldLight font-bold">الأعمال الكهربائية والطاقة والشواحن</td>
+                                <td class="p-3.5">رسائل تنفيذية عبر LinkedIn تستهدف شركات التطوير العقاري لتجهيز المشاريع بشواحن EV والبنية الكهربائية.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 04 — PIXEL TRACKING & DATA INTELLIGENCE (4 STAGES)                  -->
+        <!-- ========================================================================= -->
+        <section id="slide-4" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-cyan/30 text-kaaf-cyanLight font-black text-xs border border-kaaf-cyan/50">04</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">استراتيجية Pixel Tracking والذكاء في الاستهداف</h2>
+                </div>
+                <span class="text-xs text-kaaf-cyanLight font-bold hidden sm:inline">Technical Attribution Architecture</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Stage 1 -->
+                <div class="web-card-blue p-6 rounded-3xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-kaaf-blue/40 text-kaaf-cyanLight font-mono font-bold text-xs">المرحلة 01</span>
+                        <i class="fa-solid fa-database text-kaaf-cyanLight text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">جمع البيانات وإشارات التحويل</h3>
+                    <ul class="space-y-1.5 text-xs text-gray-300">
+                        <li>• تركيب Meta Pixel وGoogle Tag Manager وGA4 على الموقع وصفحات الهبوط.</li>
+                        <li>• تفعيل Conversion Tracking وConversions API لدعم دقة إرسال إشارات التحويل.</li>
+                        <li>• قياس طلبات عروض الأسعار ونماذج التواصل والمكالمات ذات القيمة التجارية.</li>
+                    </ul>
+                </div>
+
+                <!-- Stage 2 -->
+                <div class="web-card-green p-6 rounded-3xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-kaaf-green/40 text-kaaf-greenLight font-mono font-bold text-xs">المرحلة 02</span>
+                        <i class="fa-solid fa-magnifying-glass-chart text-kaaf-greenLight text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">فهم سلوك الجمهور داخل الموقع</h3>
+                    <ul class="space-y-1.5 text-xs text-gray-300">
+                        <li>• تمييز من زار صفحة الطاقة الشمسية عن مهتمي أنظمة التخزين أو الخدمات الهندسية.</li>
+                        <li>• رصد من وصل إلى نموذج طلب عرض سعر ومن بدأ التواصل ولم يكمل.</li>
+                        <li>• تحديد الخدمات الأكثر جذباً للاهتمام التجاري.</li>
+                    </ul>
+                </div>
+
+                <!-- Stage 3 -->
+                <div class="web-card-gold p-6 rounded-3xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-kaaf-gold/30 text-kaaf-gold font-mono font-bold text-xs">المرحلة 03</span>
+                        <i class="fa-solid fa-bullseye text-kaaf-gold text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">إعادة الاستهداف الذكي (Retargeting)</h3>
+                    <ul class="space-y-1.5 text-xs text-gray-300">
+                        <li>• بناء جماهير مخصصة حسب نوع الصفحة والخدمة التي تفاعل معها الزائر.</li>
+                        <li>• زائر صفحة الطاقة الشمسية يشاهد رسالة مخصصة لحلول الطاقة، لا إعلان تأجير المعدات.</li>
+                        <li>• تخصيص الرسالة الإعلانية لكل احتياج فعلي.</li>
+                    </ul>
+                </div>
+
+                <!-- Stage 4 -->
+                <div class="web-card-cyan p-6 rounded-3xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-kaaf-cyan/30 text-kaaf-cyanLight font-mono font-bold text-xs">المرحلة 04</span>
+                        <i class="fa-solid fa-microchip text-kaaf-cyanLight text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">تحسين الخوارزميات الإعلانية</h3>
+                    <ul class="space-y-1.5 text-xs text-gray-300">
+                        <li>• تغذية المنصات بإشارات التحويل الفعلية لتوجيه الميزانية نحو الشرائح الأعلى جودة.</li>
+                        <li>• دمج الاستهداف الاستراتيجي + الخوارزميات + بيانات التحويل الفعلية.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Technical Precision Disclaimer -->
+            <div class="p-5 rounded-2xl bg-black/75 border border-kaaf-gold/45 text-xs text-gray-200 leading-relaxed flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                <i class="fa-solid fa-shield-halved text-kaaf-gold text-xl shrink-0"></i>
+                <div>
+                    <strong class="text-kaaf-goldLight block mb-0.5">توضيح تقني مهم للإدارة التنفيذية:</strong>
+                    أدوات الـ <span class="font-mono text-white">Pixel</span> ليست بديلاً عن خوارزميات Meta أو Google، ولا تكشف تلقائياً المسمى الوظيفي أو الهوية الشخصية لكل زائر؛ بل توفر <strong>إشارات سلوكية وبيانات تحويل</strong> تساعد المنصات على تحسين توزيع الإعلانات، وتعتمد دقتها على جودة البيانات وحجمها وإعدادات التتبع وسياسات الخصوصية المعتمدة.
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 05 — 6 SPECIALIZED SERVICE CAMPAIGN TRACKS                          -->
+        <!-- ========================================================================= -->
+        <section id="slide-5" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-green/35 text-kaaf-greenLight font-black text-xs border border-kaaf-green/50">05</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">بناء 6 مسارات إعلانية متخصصة لكل خدمة</h2>
+                </div>
+                <span class="text-xs text-kaaf-greenLight font-bold hidden sm:inline">Dedicated Campaign Funnels</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 text-xs">
+                <!-- Track 1 -->
+                <div class="web-card-green p-6 rounded-3xl space-y-2.5">
+                    <span class="text-kaaf-goldLight font-mono font-bold">مسار 01 • الصناعي والتجاري</span>
+                    <h3 class="text-base font-black text-white">حلول الطاقة الشمسية للمصانع والمنشآت</h3>
+                    <p class="text-gray-300"><strong>الجمهور والمشكلة:</strong> مدراء المصانع والمرافق وارتفاع فواتير الطاقة.</p>
+                    <p class="text-gray-300"><strong>الرسالة والمحتوى:</strong> دراسة جدوى لتقليل التكاليف التشغيلية مع خيار التمويل عبر التيسير.</p>
+                    <p class="text-kaaf-greenLight font-bold"><strong>التحويل والقياس:</strong> صفحة هبوط لطلب دراسة موقع + تتبع الطلبات المؤهلة.</p>
+                </div>
+
+                <!-- Track 2 -->
+                <div class="web-card-gold p-6 rounded-3xl space-y-2.5">
+                    <span class="text-kaaf-gold font-mono font-bold">مسار 02 • القطاع الزراعي</span>
+                    <h3 class="text-base font-black text-white">الطاقة الشمسية للمزارع وضخ المياه</h3>
+                    <p class="text-gray-300"><strong>الجمهور والمشكلة:</strong> ملاك المزارع وتكلفة الديزل وصيانة مولدات الري.</p>
+                    <p class="text-gray-300"><strong>الرسالة والمحتوى:</strong> أنظمة شمسية وهجينة مصممة لآبار ومضخات المزارع بكفاءة عالية.</p>
+                    <p class="text-kaaf-goldLight font-bold"><strong>التحويل والقياس:</strong> نموذج بيانات قدرة المضخات + قياس تكلفة الفرصة المؤهلة.</p>
+                </div>
+
+                <!-- Track 3 -->
+                <div class="web-card-cyan p-6 rounded-3xl space-y-2.5">
+                    <span class="text-kaaf-cyanLight font-mono font-bold">مسار 03 • التخزين والحلول الهجينة</span>
+                    <h3 class="text-base font-black text-white">أنظمة التخزين والبطاريات والحلول الهجينة</h3>
+                    <p class="text-gray-300"><strong>الجمهور والمشكلة:</strong> المنشآت الحساسة لانقطاع التيار أو ذروة الأحمال.</p>
+                    <p class="text-gray-300"><strong>الرسالة والمحتوى:</strong> استقرار الطاقة واستمرارية التشغيل عبر أنظمة بطاريات متكاملة.</p>
+                    <p class="text-kaaf-cyanLight font-bold"><strong>التحويل والقياس:</strong> طلب استشارة هندسية + ربط التحويلات بالـ CRM.</p>
+                </div>
+
+                <!-- Track 4 -->
+                <div class="web-card-blue p-6 rounded-3xl space-y-2.5">
+                    <span class="text-kaaf-cyanLight font-mono font-bold">مسار 04 • التوريد والمكونات</span>
+                    <h3 class="text-base font-black text-white">توريد المعدات والمكونات الكهربائية</h3>
+                    <p class="text-gray-300"><strong>الجمهور والمشكلة:</strong> مدراء المشتريات والمقاولون الباحثون عن توافر الألواح والمحولات.</p>
+                    <p class="text-gray-300"><strong>الرسالة والمحتوى:</strong> توريد معتمد للمشاريع مع سرعة التجهيز والدعم الفني.</p>
+                    <p class="text-kaaf-cyanLight font-bold"><strong>التحويل والقياس:</strong> نموذج طلب تسعير كميات (RFQ) + تتبع تحويل الطلبات.</p>
+                </div>
+
+                <!-- Track 5 -->
+                <div class="web-card-green p-6 rounded-3xl space-y-2.5">
+                    <span class="text-kaaf-greenLight font-mono font-bold">مسار 05 • المقاولات والهندسة</span>
+                    <h3 class="text-base font-black text-white">المقاولات والأعمال الكهربائية والإنشائية</h3>
+                    <p class="text-gray-300"><strong>الجمهور والمشكلة:</strong> المطورون العقاريون ومدراء المشاريع والحاجة لمقاول تنفيذ موثوق.</p>
+                    <p class="text-gray-300"><strong>الرسالة والمحتوى:</strong> تنفيذ متكامل للأعمال الكهربائية والإنشائية وشواحن المركبات EV.</p>
+                    <p class="text-kaaf-greenLight font-bold"><strong>التحويل والقياس:</strong> حجز اجتماع تعريفي للمشروع + قياس الاجتماعات المنعقدة.</p>
+                </div>
+
+                <!-- Track 6 -->
+                <div class="web-card-gold p-6 rounded-3xl space-y-2.5">
+                    <span class="text-kaaf-goldLight font-mono font-bold">مسار 06 • المعدات واللوجستيات</span>
+                    <h3 class="text-base font-black text-white">تأجير المعدات والخدمات اللوجستية</h3>
+                    <p class="text-gray-300"><strong>الجمهور والمشكلة:</strong> فرق تنفيذ المشاريع الميدانية والحاجة لمعدات جاهزة دون تأخير.</p>
+                    <p class="text-gray-300"><strong>الرسالة والمحتوى:</strong> أسطول معدات وخدمات لوجستية مرنة تدعم جداول تنفيذ المشاريع.</p>
+                    <p class="text-kaaf-goldLight font-bold"><strong>التحويل والقياس:</strong> طلب توفر معدات وتواصل مباشر + تتبع معدل التحويل.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 06 — ROLE OF EACH ADVERTISING PLATFORM                              -->
+        <!-- ========================================================================= -->
+        <section id="slide-6" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-gold/30 text-kaaf-gold font-black text-xs border border-kaaf-gold/50">06</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">توزيع الأدوار بين المنصات الإعلانية داخل منظومة الاستحواذ</h2>
+                </div>
+                <span class="text-xs text-kaaf-gold font-bold hidden sm:inline">Multi-Channel Role Architecture</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-xs">
+                <div class="web-card-blue p-6 rounded-3xl space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-kaaf-blue/40 flex items-center justify-center text-kaaf-cyanLight text-xl">
+                        <i class="fa-brands fa-google"></i>
+                    </div>
+                    <h3 class="text-lg font-black text-white">Google Search</h3>
+                    <span class="text-kaaf-cyanLight font-bold block">اقتناص الطلب المباشر والنية الشرائية</span>
+                    <p class="text-gray-300 leading-relaxed">
+                        الوصول الفوري إلى أصحاب الاحتياج والباحثين بنشاط عن موردين ومقاولين لأنظمة الطاقة الشمسية، التوريد الكهربائي، وتأجير المعدات في اللحظة التي يبحثون فيها عن حل.
+                    </p>
+                </div>
+
+                <div class="web-card-green p-6 rounded-3xl space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-kaaf-green/40 flex items-center justify-center text-kaaf-greenLight text-xl">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </div>
+                    <h3 class="text-lg font-black text-white">LinkedIn Ads</h3>
+                    <span class="text-kaaf-greenLight font-bold block">استهداف المناصب والقطاعات B2B</span>
+                    <p class="text-gray-300 leading-relaxed">
+                        استهداف الشرائح المهنية والشركات وأصحاب المناصب الوظيفية (المشتريات، المشاريع، العمليات، الإدارة التنفيذية) وفق إمكانيات الاستهداف المهني المتاحة.
+                    </p>
+                </div>
+
+                <div class="web-card-gold p-6 rounded-3xl space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-kaaf-gold/30 flex items-center justify-center text-kaaf-gold text-xl">
+                        <i class="fa-brands fa-meta"></i>
+                    </div>
+                    <h3 class="text-lg font-black text-white">Meta Platforms</h3>
+                    <span class="text-kaaf-goldLight font-bold block">الوعي وإعادة الاستهداف الذكي</span>
+                    <p class="text-gray-300 leading-relaxed">
+                        بناء الحضور التجاري، وإعادة استهداف زوار الموقع والمتفاعلين برسائل مخصصة لكل خدمة، وتوليد الطلبات عبر نماذج سريعة مدعومة بإشارات البيانات.
+                    </p>
+                </div>
+
+                <div class="web-card-cyan p-6 rounded-3xl space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-kaaf-cyan/35 flex items-center justify-center text-kaaf-cyanLight text-xl">
+                        <i class="fa-brands fa-youtube"></i>
+                    </div>
+                    <h3 class="text-lg font-black text-white">YouTube</h3>
+                    <span class="text-kaaf-cyanLight font-bold block">الشرح الهندسي وبناء الثقة</span>
+                    <p class="text-gray-300 leading-relaxed">
+                        استخدام المحتوى المرئي عند الحاجة لشرح الحلول الفنية، استعراض المشاريع المنفذة والمعدات، وتعزيز المصداقية لدى صناع القرار قبل التفاوض.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDES 07 & 08 — PILLAR 2: OUTSOURCED B2B SALES TEAM + PROFILE LINK       -->
+        <!-- ========================================================================= -->
+        <section id="slide-7" class="space-y-8">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-green/35 text-kaaf-goldLight font-black text-xs border border-kaaf-gold/40">07 – 08</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">الخدمة الثانية: فريق المبيعات الخارجي B2B (الذراع التنفيذي)</h2>
+                </div>
+                <span class="text-xs text-kaaf-gold font-bold hidden sm:inline">Dedicated B2B Sales Engine</span>
+            </div>
+
+            <!-- Prominent KAAF B2B Team Profile Banner -->
+            <div class="web-card-gold p-6 sm:p-8 rounded-3xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-glow-gold">
+                <div class="space-y-2 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-kaaf-gold/25 border border-kaaf-gold/50 text-kaaf-goldLight text-xs font-black">
+                        <i class="fa-solid fa-id-badge text-kaaf-gold"></i>
+                        <span>البروفايل التعريفي الرسمي لفريق المبيعات B2B من KAAF Group</span>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-black text-white">
+                        فريق مبيعات متخصص (3 إلى 5 أفراد) يعمل كامتداد تجاري لشركة وهج الأفق
+                    </h3>
+                    <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">
+                        الهدف ليس تنفيذ مكالمات عشوائية مؤقتة، بل بناء قناة مبيعات خارجية منظمة تعمل باستمرار على فتح قنوات مع الشركات المستهدفة، وتأهيل الفرص، وترتيب اجتماعات تجارية جادة لفريق وهج الأفق.
+                    </p>
+                </div>
+
+                <div class="shrink-0 w-full lg:w-auto">
+                    <a href="https://kaafagncy.github.io/B2B-Company-profile" target="_blank" rel="noopener" class="w-full lg:w-auto inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-gradient-to-r from-kaaf-gold via-amber-400 to-kaaf-goldLight text-slate-950 font-black text-xs sm:text-sm shadow-xl hover:brightness-105 transition">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-base"></i>
+                        <span>استعراض بروفايل فريق B2B من KAAF</span>
+                    </a>
+                    <span class="block text-center text-[10px] text-kaaf-goldLight font-mono mt-2">kaafagncy.github.io/B2B-Company-profile</span>
+                </div>
+            </div>
+
+            <!-- 9-Step Sales Team Mechanism & Commercial Value -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: 9-Step Mechanism -->
+                <div class="lg:col-span-7 web-card-green p-6 sm:p-8 rounded-3xl space-y-4">
+                    <h3 class="text-lg font-black text-white border-b border-white/10 pb-3">آلية عمل فريق المبيعات الخارجي (9 خطوات منظمة)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-white/10">
+                            <span class="text-kaaf-goldLight font-mono font-bold block">01</span>
+                            <strong class="text-white block mt-0.5">بناء قاعدة البيانات</strong>
+                            <span class="text-gray-400 text-[11px]">حصر وتصنيف الشركات والمنشآت المستهدفة.</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-white/10">
+                            <span class="text-kaaf-goldLight font-mono font-bold block">02</span>
+                            <strong class="text-white block mt-0.5">تحديد أصحاب القرار</strong>
+                            <span class="text-gray-400 text-[11px]">تحديد الشخصيات الوظيفية المؤثرة في التعاقد.</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-white/10">
+                            <span class="text-kaaf-goldLight font-mono font-bold block">03</span>
+                            <strong class="text-white block mt-0.5">الوصول المباشر</strong>
+                            <span class="text-gray-400 text-[11px]">التواصل مع مسؤولي المشتريات والإدارة والمشاريع.</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-white/10">
+                            <span class="text-kaaf-greenLight font-mono font-bold block">04</span>
+                            <strong class="text-white block mt-0.5">التقديم الاحترافي</strong>
+                            <span class="text-gray-400 text-[11px]">عرض حلول وهج الأفق بما يناسب احتياج كل جهة.</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-white/10">
+                            <span class="text-kaaf-greenLight font-mono font-bold block">05</span>
+                            <strong class="text-white block mt-0.5">تأهيل العملاء</strong>
+                            <span class="text-gray-400 text-[11px]">تقييم الاحتياج الفعلي ومدى الجاهزية للتعاقد.</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-white/10">
+                            <span class="text-kaaf-greenLight font-mono font-bold block">06</span>
+                            <strong class="text-white block mt-0.5">ترتيب الاجتماعات</strong>
+                            <span class="text-gray-400 text-[11px]">تنسيق اجتماعات تجارية مع الجهات المهتمة.</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-white/10">
+                            <span class="text-kaaf-cyanLight font-mono font-bold block">07</span>
+                            <strong class="text-white block mt-0.5">متابعة الفرص</strong>
+                            <span class="text-gray-400 text-[11px]">متابعة منظمة تمنع ضياع الفرص بعد التواصل الأول.</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-white/10">
+                            <span class="text-kaaf-cyanLight font-mono font-bold block">08</span>
+                            <strong class="text-white block mt-0.5">التوثيق في CRM</strong>
+                            <span class="text-gray-400 text-[11px]">تسجيل كافة التفاعلات ومراحل كل فرصة بدقة.</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-white/10">
+                            <span class="text-kaaf-cyanLight font-mono font-bold block">09</span>
+                            <strong class="text-white block mt-0.5">التقارير الدورية</strong>
+                            <span class="text-gray-400 text-[11px]">تقارير دورية توضح الأنشطة والنتائج وتقدم الفرص.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Strategic Commercial Value -->
+                <div class="lg:col-span-5 web-card-blue p-6 sm:p-8 rounded-3xl space-y-4">
+                    <h3 class="text-lg font-black text-white border-b border-white/10 pb-3">القيمة التجارية المباشرة لوهج الأفق</h3>
+                    <ul class="space-y-2.5 text-xs text-gray-200">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-kaaf-gold mt-0.5"></i><span>الوصول إلى شركات ومنشآت خارج دائرة العلاقات التجارية الحالية.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-kaaf-gold mt-0.5"></i><span>الوصول إلى متخذي القرار بدلاً من الاكتفاء بالحسابات والاستفسارات العامة.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-kaaf-gold mt-0.5"></i><span>فتح فرص مشاريع وتوريد ومقاولات وتأجير معدات جديدة.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-kaaf-gold mt-0.5"></i><span>رفع احتمالية تحويل الفرص إلى اجتماعات وعروض أسعار رسمية.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-kaaf-gold mt-0.5"></i><span>حماية الفرص من التسرب بفضل المتابعة المستمرة عبر CRM.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-kaaf-gold mt-0.5"></i><span>بناء أصل بيانات تجاري مؤسسي يمكن البناء عليه مستقبلاً.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDES 09 & 10 — SYNERGY INFOGRAPHIC & COMPARISON MATRIX                  -->
+        <!-- ========================================================================= -->
+        <section id="slide-9" class="space-y-8">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-gold/30 text-kaaf-gold font-black text-xs border border-kaaf-gold/50">09 – 10</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">نقطة التفوق الاستراتيجي: تكامل الحملات مع فريق المبيعات</h2>
+                </div>
+                <span class="text-xs text-kaaf-gold font-bold hidden sm:inline">Closed-Loop B2B Ecosystem</span>
+            </div>
+
+            <!-- 8-Stage Integrated Customer Journey Infographic -->
+            <div class="web-card-green p-6 sm:p-8 rounded-3xl space-y-6">
+                <h3 class="text-lg font-black text-white text-center">رحلة العميل المتكاملة من الاستهداف الرقمي حتى التعاقد (8 مراحل)</h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                    <div class="p-4 rounded-2xl bg-black/65 border border-kaaf-cyan/40 space-y-1.5">
+                        <span class="px-2 py-0.5 rounded bg-kaaf-cyan/25 text-kaaf-cyanLight font-mono font-bold">01 • التسويق</span>
+                        <h4 class="font-black text-white">الوصول إلى السوق المستهدف</h4>
+                        <p class="text-gray-300">الحملات الإعلانية تصل للشركات والشرائح ذات الاحتياج المحتمل.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/65 border border-kaaf-cyan/40 space-y-1.5">
+                        <span class="px-2 py-0.5 rounded bg-kaaf-cyan/25 text-kaaf-cyanLight font-mono font-bold">02 • التسويق</span>
+                        <h4 class="font-black text-white">جذب الاهتمام</h4>
+                        <p class="text-gray-300">المحتوى الإعلاني يوضح الحلول والقيمة التشغيلية وخيارات التمويل.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/65 border border-kaaf-cyan/40 space-y-1.5">
+                        <span class="px-2 py-0.5 rounded bg-kaaf-cyan/25 text-kaaf-cyanLight font-mono font-bold">03 • التتبع</span>
+                        <h4 class="font-black text-white">تسجيل الفرص</h4>
+                        <p class="text-gray-300">تحويل الاستجابة الإعلانية إلى طلبات تواصل وبيانات عملاء محتملين.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/65 border border-kaaf-gold/45 space-y-1.5">
+                        <span class="px-2 py-0.5 rounded bg-kaaf-gold/25 text-kaaf-goldLight font-mono font-bold">04 • التأهيل</span>
+                        <h4 class="font-black text-white">التأهيل والتحليل</h4>
+                        <p class="text-gray-300">تصنيف العملاء حسب النشاط والاحتياج وحجم الفرصة ومدى الجاهزية.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/65 border border-kaaf-greenLight/45 space-y-1.5">
+                        <span class="px-2 py-0.5 rounded bg-kaaf-green/35 text-kaaf-greenLight font-mono font-bold">05 • المبيعات</span>
+                        <h4 class="font-black text-white">التواصل المباشر</h4>
+                        <p class="text-gray-300">يتولى فريق المبيعات الوصول لأصحاب القرار وتقديم الحلول المناسبة.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/65 border border-kaaf-greenLight/45 space-y-1.5">
+                        <span class="px-2 py-0.5 rounded bg-kaaf-green/35 text-kaaf-greenLight font-mono font-bold">06 • المبيعات</span>
+                        <h4 class="font-black text-white">ترتيب الاجتماعات</h4>
+                        <p class="text-gray-300">تحويل الفرص المؤهلة إلى اجتماعات تجارية مع الجهات المستهدفة.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/65 border border-kaaf-greenLight/45 space-y-1.5">
+                        <span class="px-2 py-0.5 rounded bg-kaaf-green/35 text-kaaf-greenLight font-mono font-bold">07 • CRM</span>
+                        <h4 class="font-black text-white">المتابعة والتحويل</h4>
+                        <p class="text-gray-300">متابعة الفرص عبر CRM حتى عروض الأسعار والتفاوض والتعاقد.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/65 border border-kaaf-gold/45 space-y-1.5">
+                        <span class="px-2 py-0.5 rounded bg-kaaf-gold/25 text-kaaf-goldLight font-mono font-bold">08 • التحسين</span>
+                        <h4 class="font-black text-white">إعادة تحسين الحملات</h4>
+                        <p class="text-gray-300">تغذية الاستهداف ببيانات الفرص المؤهلة وفق الأنظمة وسياسات المنصات.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Matrix: Ads Only vs Sales Only vs Integrated Ecosystem -->
+            <div class="web-card-light p-6 sm:p-8 rounded-3xl space-y-4 shadow-web-card">
+                <h3 class="text-lg sm:text-xl font-black text-slate-900">لماذا الجمع بين المسارين يتفوق على تشغيل كل مسار بمفرده؟</h3>
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-right text-xs sm:text-sm">
+                        <thead class="bg-slate-900 text-white font-bold">
+                            <tr>
+                                <th class="p-4 w-1/3">الحملات الإعلانية فقط</th>
+                                <th class="p-4 w-1/3">فريق المبيعات فقط</th>
+                                <th class="p-4 w-1/3 bg-kaaf-greenDeep text-kaaf-goldLight">المنظومة المتكاملة (KAAF Ecosystem)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+                            <tr>
+                                <td class="p-4">توليد اهتمام واستفسارات واردة</td>
+                                <td class="p-4">وصول مباشر للشركات المستهدفة</td>
+                                <td class="p-4 font-bold text-emerald-900 bg-emerald-50/70">الجمع بين الطلب الوارد (Inbound) والاستهداف المباشر (Outbound)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4">تعتمد على مبادرة العميل بالاستجابة</td>
+                                <td class="p-4">تعتمد على مجهود التواصل الخارجي الفردي</td>
+                                <td class="p-4 font-bold text-emerald-900 bg-emerald-50/70">قناتان متكاملتان للاستحواذ تعززان الثقة قبل الاتصال</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4">قد تضيع الفرص دون متابعة تجارية سريعة</td>
+                                <td class="p-4">قد يصعب توسيع نطاق الوصول الرقمي السريع</td>
+                                <td class="p-4 font-bold text-emerald-900 bg-emerald-50/70">متابعة فورية لكل فرصة وتحسين مستمر لجودة الاستحواذ</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4">تتوقف الرؤية عند قياس النتائج الإعلانية</td>
+                                <td class="p-4">تقتصر الرؤية على قياس أنشطة المبيعات</td>
+                                <td class="p-4 font-bold text-emerald-900 bg-emerald-50/70">قياس رحلة العميل كاملة من الظهور حتى مراحل التعاقد</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDES 11, 12 & 13 — THREE CUSTOMIZED COMMERCIAL SCENARIOS                -->
+        <!-- ========================================================================= -->
+        <section id="slide-11" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-green/35 text-kaaf-greenLight font-black text-xs border border-kaaf-green/50">11 – 13</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">ثلاثة سيناريوهات استهداف تجارية مخصصة لشركة وهج الأفق</h2>
+                </div>
+                <span class="text-xs text-kaaf-greenLight font-bold hidden sm:inline">Sector Playbooks</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 text-xs">
+                <!-- Scenario 1 -->
+                <div class="web-card-green p-6 sm:p-7 rounded-3xl space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-kaaf-green/40 text-kaaf-greenLight font-bold">السيناريو الأول</span>
+                            <i class="fa-solid fa-industry text-kaaf-greenLight text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-black text-white">القطاع الصناعي والتجاري</h3>
+                        <p class="text-gray-300"><strong>الشريحة المستهدفة:</strong> المصانع، المنشآت التجارية، المستودعات، والشركات ذات الاستهلاك المرتفع للطاقة.</p>
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-kaaf-greenLight/30 text-gray-200">
+                            <strong class="text-kaaf-goldLight block mb-1">الرسالة الاستراتيجية:</strong>
+                            حلول تساعد على تحسين كفاءة استهلاك الطاقة وتقليل التكاليف التشغيلية وفق دراسة فنية لكل منشأة.
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 text-gray-300">
+                        <strong class="text-white block mb-1">آلية التكامل (إعلانات + مبيعات):</strong>
+                        تستهدف حملات LinkedIn وGoogle Search مدراء المصانع والمرافق، بينما يتواصل فريق المبيعات مع المنشآت الصناعية لترتيب زيارات وتقييم استهلاك الطاقة.
+                    </div>
+                </div>
+
+                <!-- Scenario 2 -->
+                <div class="web-card-gold p-6 sm:p-7 rounded-3xl space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-kaaf-gold/30 text-kaaf-gold font-bold">السيناريو الثاني</span>
+                            <i class="fa-solid fa-wheat-awn text-kaaf-gold text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-black text-white">القطاع الزراعي والمزارع</h3>
+                        <p class="text-gray-300"><strong>الشريحة المستهدفة:</strong> ملاك المزارع، الشركات الزراعية، والمشاريع التي تعتمد على مضخات المياه والديزل.</p>
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-kaaf-gold/35 text-gray-200">
+                            <strong class="text-kaaf-goldLight block mb-1">الرسالة الاستراتيجية:</strong>
+                            حلول الطاقة الشمسية والأنظمة الهجينة والتخزين التي تساعد على تقليل الاعتماد على مصادر الطاقة التقليدية والديزل.
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 text-gray-300">
+                        <strong class="text-white block mb-1">آلية التكامل (إعلانات + مبيعات):</strong>
+                        حملات جغرافية موجهة للمناطق الزراعية عبر Meta وSearch، يتبعها تواصل مباشر من فريق المبيعات لتأهيل قدرة المضخات وترتيب عروض التوريد والتمويل.
+                    </div>
+                </div>
+
+                <!-- Scenario 3 -->
+                <div class="web-card-blue p-6 sm:p-7 rounded-3xl space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-kaaf-blue/40 text-kaaf-cyanLight font-bold">السيناريو الثالث</span>
+                            <i class="fa-solid fa-helmet-safety text-kaaf-cyanLight text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-black text-white">المقاولات والمشاريع والتوريد</h3>
+                        <p class="text-gray-300"><strong>الشريحة المستهدفة:</strong> المقاولون، شركات الإنشاءات، المطورون العقاريون، ومسؤولو المشتريات والمشاريع.</p>
+                        <div class="p-3.5 rounded-2xl bg-black/60 border border-kaaf-cyan/35 text-gray-200">
+                            <strong class="text-kaaf-cyanLight block mb-1">الرسالة الاستراتيجية:</strong>
+                            شريك موثوق لتنفيذ الأعمال الكهربائية وحلول الطاقة وشواحن المركبات وتوريد المعدات وتأجيرها وفق احتياجات المشاريع.
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 text-gray-300">
+                        <strong class="text-white block mb-1">آلية التكامل (إعلانات + مبيعات):</strong>
+                        استهداف الباحثين عن مقاولي كهرباء وموردي معدات، مع تواصل مباشر من فريق المبيعات لإدراج وهج الأفق في قوائم الموردين المعتمدين.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDES 14 & 15 — KPIs FRAMEWORK & IMPLEMENTATION ROADMAP                  -->
+        <!-- ========================================================================= -->
+        <section id="slide-14" class="space-y-8">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-gold/30 text-kaaf-gold font-black text-xs border border-kaaf-gold/50">14 – 15</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">مؤشرات قياس النجاح (KPIs) وخارطة التنفيذ المرحلية</h2>
+                </div>
+                <span class="text-xs text-kaaf-gold font-bold hidden sm:inline">Governance &amp; Execution</span>
+            </div>
+
+            <!-- 3-Column KPI Framework -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 text-xs">
+                <div class="web-card-blue p-6 rounded-3xl space-y-3">
+                    <h3 class="text-base font-black text-kaaf-cyanLight flex items-center gap-2">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        <span>مؤشرات الحملات الإعلانية</span>
+                    </h3>
+                    <ul class="space-y-1.5 text-gray-200">
+                        <li>• تكلفة العميل المحتمل (Cost Per Lead).</li>
+                        <li>• معدل التحويل (Conversion Rate).</li>
+                        <li>• عدد وتكلفة العملاء المؤهلين (Qualified Leads &amp; CPQL).</li>
+                        <li>• نسبة التحويل من استفسار إلى فرصة تجارية.</li>
+                        <li>• أداء كل قطاع وخدمة إعلانية منفصلة.</li>
+                        <li>• العائد على الإنفاق الإعلاني عند توافر بيانات المبيعات المنسوبة للحملات.</li>
+                    </ul>
+                </div>
+
+                <div class="web-card-green p-6 rounded-3xl space-y-3">
+                    <h3 class="text-base font-black text-kaaf-greenLight flex items-center gap-2">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <span>مؤشرات فريق المبيعات B2B</span>
+                    </h3>
+                    <ul class="space-y-1.5 text-gray-200">
+                        <li>• عدد الشركات المستهدفة وجهات الاتصال التي تم الوصول إليها.</li>
+                        <li>• عدد أصحاب القرار الذين تم التواصل معهم مباشرة.</li>
+                        <li>• عدد العملاء المؤهلين وفق معايير التأهيل.</li>
+                        <li>• عدد الاجتماعات التي تم ترتيبها وعقدها فعلياً.</li>
+                        <li>• عدد عروض الأسعار وقيمة الفرص داخل نظام CRM.</li>
+                        <li>• معدل الانتقال من اجتماع إلى فرصة تعاقد.</li>
+                    </ul>
+                </div>
+
+                <div class="web-card-gold p-6 rounded-3xl space-y-3">
+                    <h3 class="text-base font-black text-kaaf-goldLight flex items-center gap-2">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>المؤشرات المشتركة للمنظومة</span>
+                    </h3>
+                    <ul class="space-y-1.5 text-gray-200">
+                        <li>• تكلفة اكتساب الفرصة التجارية المؤهلة.</li>
+                        <li>• تكلفة الحصول على اجتماع تجاري مؤهل.</li>
+                        <li>• معدل تحويل العملاء المحتملين إلى اجتماعات.</li>
+                        <li>• معدل تحويل الاجتماعات إلى عروض وتعاقدات.</li>
+                        <li>• إجمالي قيمة خط الفرص التجارية (Pipeline Value).</li>
+                    </ul>
+                    <div class="p-3 rounded-xl bg-black/60 border border-kaaf-gold/35 text-[11px] text-kaaf-goldLight">
+                        نجاح B2B لا يُقاس بعدد الاستفسارات فقط، بل بجودة الشركات وقيمة الفرص ومراحل تقدمها.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-Phase Implementation Roadmap -->
+            <div class="web-card-green p-6 sm:p-8 rounded-3xl space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+                    <h3 class="text-lg font-black text-white">خارطة التنفيذ المرحلية (مرنة وقابلة للتعديل وفق الميزانية والموارد)</h3>
+                    <span class="text-xs text-kaaf-goldLight font-bold">Phased Execution Roadmap</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
+                    <div class="p-5 rounded-2xl bg-black/60 border border-kaaf-cyan/35 space-y-2">
+                        <span class="text-kaaf-cyanLight font-mono font-bold block">PHASE 01 • المرحلة الأولى</span>
+                        <h4 class="text-base font-black text-white">التجهيز والتأسيس</h4>
+                        <ul class="space-y-1 text-gray-300">
+                            <li>• دراسة الخدمات وتحديد أولويات القطاعات.</li>
+                            <li>• تجهيز الرسائل التسويقية وصفحات الهبوط.</li>
+                            <li>• تركيب أدوات التتبع والقياس (Pixel, GTM, GA4).</li>
+                            <li>• بناء قاعدة البيانات التجارية المستهدفة.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-black/60 border border-kaaf-greenLight/35 space-y-2">
+                        <span class="text-kaaf-greenLight font-mono font-bold block">PHASE 02 • المرحلة الثانية</span>
+                        <h4 class="text-base font-black text-white">الإطلاق والاستحواذ</h4>
+                        <ul class="space-y-1 text-gray-300">
+                            <li>• إطلاق المسارات الإعلانية المتخصصة.</li>
+                            <li>• بدء التواصل المباشر عبر فريق المبيعات B2B.</li>
+                            <li>• جمع وتحليل بيانات العملاء وتأهيل الفرص.</li>
+                            <li>• بدء ترتيب الاجتماعات التجارية وتوثيق CRM.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-black/60 border border-kaaf-gold/35 space-y-2">
+                        <span class="text-kaaf-goldLight font-mono font-bold block">PHASE 03 • المرحلة الثالثة</span>
+                        <h4 class="text-base font-black text-white">التحسين والتوسع</h4>
+                        <ul class="space-y-1 text-gray-300">
+                            <li>• تحليل جودة العملاء والفرص وتحسين الحملات.</li>
+                            <li>• تفعيل إعادة الاستهداف الذكي وتطوير الرسائل.</li>
+                            <li>• توسيع قاعدة بيانات الشركات المستهدفة.</li>
+                            <li>• التركيز على القطاعات الأعلى عائداً وفرصاً.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 16 — EXECUTIVE CLOSING                                              -->
+        <!-- ========================================================================= -->
+        <section id="slide-16" class="relative rounded-[32px] overflow-hidden p-8 sm:p-14 web-card-green text-center space-y-8 shadow-glow-green">
+            <div class="kaaf-colorful-ribbon absolute top-0 left-0 right-0"></div>
+
+            <div class="max-w-4xl mx-auto space-y-5">
+                <i class="fa-solid fa-quote-right text-4xl text-kaaf-gold"></i>
+                <h2 class="text-2xl sm:text-3xl font-black text-white leading-relaxed">
+                    «وهج الأفق لا تحتاج فقط إلى مزيد من الظهور الإعلاني، بل تحتاج إلى منظومة تجارية قادرة على الوصول إلى الشركات المناسبة، وفتح قنوات تواصل مع أصحاب القرار، وتحويل الاهتمام إلى فرص مشاريع وتعاقدات.»
+                </h2>
+                <p class="text-sm sm:text-base text-gray-200 max-w-3xl mx-auto leading-relaxed">
+                    ومن هنا تأتي قيمة <strong class="text-kaaf-goldLight">KAAF Group</strong> في الجمع بين قوة الاستهداف الرقمي وكفاءة الوصول المباشر عبر فريق المبيعات؛ لبناء مسار متكامل يبدأ بالوصول إلى العميل المناسب وينتهي بفرصة تجارية قابلة للتحويل إلى تعاقد.
+                </p>
+                <div class="pt-2">
+                    <span class="inline-block px-6 py-2.5 rounded-2xl bg-black/70 border border-kaaf-gold/60 text-kaaf-goldLight font-black text-base sm:text-lg">
+                        «من الوصول إلى أصحاب القرار... إلى صناعة الفرص... وصولاً إلى نمو الأعمال.»
+                    </span>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-white/10 max-w-2xl mx-auto space-y-5">
+                <span class="text-xs font-mono font-bold text-kaaf-gold uppercase tracking-widest block">KAAF GROUP × HORIZON GLOW SOLAR ENERGY</span>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="https://wa.me/966579534107?text=السلام%20عليكم،%20نرغب%20في%20عقد%20جلسة%20تنفيذية%20لمناقشة%20عرض%20شركة%20وهج%20الأفق%20للطاقة%20مع%20KAAF%20Group" target="_blank" rel="noopener" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-kaaf-green via-kaaf-greenLight to-kaaf-green text-white font-black text-xs hover:shadow-lg hover:shadow-kaaf-green/40 transition-all flex items-center gap-2 border border-kaaf-gold/50">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>بدء التنسيق التنفيذي مع KAAF Group</span>
+                    </a>
+                    <a href="https://kaafagncy.github.io/B2B-Company-profile" target="_blank" rel="noopener" class="px-6 py-3.5 rounded-2xl bg-black/75 border border-kaaf-gold/50 text-kaaf-goldLight font-black text-xs hover:bg-black transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <span>ملف فريق مبيعات B2B</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-kaaf-border/60 bg-kaaf-dark/95 py-10 text-xs text-gray-400 mt-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-xl overflow-hidden bg-black border border-kaaf-gold/50 flex items-center justify-center p-0.5">
+                    <img src="https://i.ibb.co/qKTyhpv/Whats-App-Image-2026-08-26-at-11-29-58.jpg" alt="KAAF Group Logo" class="w-full h-full object-cover rounded-lg">
+                </div>
+                <div>
+                    <span class="block font-bold text-white">KAAF GROUP</span>
+                    <span class="block text-[10px] text-gray-400">B2B Business Development &amp; Enterprise Acquisition</span>
+                </div>
+            </div>
+
+            <div class="text-center md:text-right">
+                <span class="block font-bold text-gray-200">العرض الاستراتيجي التنفيذي المقدم إلى</span>
+                <span class="block text-gray-400">شركة وهج الأفق للطاقة – Horizon Glow Solar Energy</span>
+            </div>
+
+            <div class="text-gray-400 font-mono text-[10px]">
+                &copy; KAAF Group. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE CANVAS SCRIPT -->
+    <script>
+        (function() {
+            const canvas = document.getElementById('interactive-bg-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [];
+            const particleCount = 45;
+            const colors = ['#00875A', '#00B377', '#D4AF37', '#F59E0B', '#0A4C86'];
+            let mouse = { x: null, y: null, radius: 140 };
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+            window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+            window.addEventListener('touchmove', e => { if (e.touches.length > 0) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; } }, { passive: true });
+            window.addEventListener('touchend', () => { mouse.x = null; mouse.y = null; });
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 0.8;
+                    this.vy = (Math.random() - 0.5) * 0.8;
+                    this.radius = Math.random() * 2.5 + 1.5;
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.baseAlpha = Math.random() * 0.4 + 0.3;
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.x < 0 || this.x > width) this.vx *= -1;
+                    if (this.y < 0 || this.y > height) this.vy *= -1;
+                    if (mouse.x !== null && mouse.y !== null) {
+                        let dx = mouse.x - this.x, dy = mouse.y - this.y;
+                        let distance = Math.sqrt(dx * dx + dy * dy);
+                        if (distance < mouse.radius && distance > 0) {
+                            let force = (mouse.radius - distance) / mouse.radius;
+                            this.x -= (dx / distance) * force * 3;
+                            this.y -= (dy / distance) * force * 3;
+                        }
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.globalAlpha = this.baseAlpha;
+                    ctx.fill();
+                }
+            }
+
+            function init() {
+                resize();
+                particles = [];
+                for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+            }
+
+            function connect() {
+                const maxDistance = 140;
+                for (let a = 0; a < particles.length; a++) {
+                    for (let b = a + 1; b < particles.length; b++) {
+                        let dx = particles[a].x - particles[b].x, dy = particles[a].y - particles[b].y;
+                        let distance = Math.sqrt(dx * dx + dy * dy);
+                        if (distance < maxDistance) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[a].x, particles[a].y);
+                            ctx.lineTo(particles[b].x, particles[b].y);
+                            ctx.strokeStyle = '#D4AF37';
+                            ctx.globalAlpha = (1 - (distance / maxDistance)) * 0.25;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.globalAlpha = 1;
+                for (let i = 0; i < particles.length; i++) { particles[i].update(); particles[i].draw(); }
+                connect();
+                requestAnimationFrame(animate);
+            }
+
+            window.onload = function() { init(); animate(); };
+        })();
+    </script>
+</body>
+</html>
